@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shwe Yoma Kitchen | ရွှေရိုးမ မီးဖိုချောင်</title>
+  <style>
+    :root {
+      --bg: #FDF8F2;
+      --surface: #FFFFFF;
+      --text: #231815;
+      --muted: #6B5B53;
+      --accent: #8B1E1E;
+      --accent-dark: #6D1414;
+      --gold: #C9922A;
+      --border: #EADFD2;
+      --radius: 14px;
+      --danger: #B91C1C;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Myanmar", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--accent);
+      color: #FFF;
+      border-bottom: 3px solid var(--gold);
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { cursor: pointer; user-select: none; min-width: 180px; }
+    .brand h1 { margin: 0; font-size: clamp(1.1rem, 2.5vw, 1.35rem); color: #FFF; }
+    .brand p { margin: 2px 0 0; font-size: 0.85rem; color: #F5E6D3; }
+    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    button, .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    button.primary, .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFF;
+    }
+    button.primary:hover { background: var(--accent-dark); }
+    button.danger {
+      background: #FEE2E2;
+      border-color: #FECACA;
+      color: var(--danger);
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+    button.small {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+    }
+    main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 18px 16px 24px;
+    }
+    .pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 16px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .pills::-webkit-scrollbar { height: 4px; }
+    .pills::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+    .pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.88rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFF;
+    }
+
+    /* Responsive Grid: Phone (1 col), Tablet (2 col), Windows/Desktop (3-4 col) */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 600px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      main { padding: 20px 24px; }
+    }
+    @media (min-width: 960px) {
+      .grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+      .pills { flex-wrap: wrap; overflow-x: visible; }
+    }
+    @media (min-width: 1280px) {
+      .grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+    .card:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+    .card-img-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #F4EDE4;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .card-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .card h3 { margin: 0; font-size: 1.02rem; }
+    .price {
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+      font-size: 0.95rem;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      background: #FDF1D6;
+      color: #7D5308;
+      border: 1px solid #F0D9A3;
+      padding: 2px 8px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    .desc { margin: 0; font-size: 0.88rem; color: var(--muted); }
+    footer {
+      max-width: 1240px;
+      margin: 24px auto 40px;
+      padding: 16px 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Modals & Drawer */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.48);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 20px;
+      width: 100%;
+      max-width: 380px;
+      border: 1px solid var(--border);
+    }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 100%;
+      max-width: 460px;
+      height: 100vh;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      box-shadow: -8px 0 24px rgba(0,0,0,0.14);
+      z-index: 60;
+      transition: right 0.22s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer.open { right: 0; }
+    .drawer-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--accent);
+      color: #FFF;
+    }
+    .drawer-body { padding: 16px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 14px; }
+    label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+    input, textarea, select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    .sync-bar {
+      background: #F4EDE4;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .section-box {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+    .cat-list, .item-editor-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .cat-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 6px;
+      align-items: center;
+    }
+    .item-edit-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      background: #FAF6F0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .thumb-preview {
+      width: 56px;
+      height: 42px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #EEE;
+    }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media (max-width: 480px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+    @media print {
+      header .header-actions, .pills, #editorDrawer, #pinModal { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand" id="brandLogo" title="Click 3 times for Admin">
+      <h1 id="restName">Shwe Yoma Kitchen</h1>
+      <p id="restTagline">Authentic Burmese & Shan Cuisine</p>
+    </div>
+    <div class="header-actions">
+      <button id="langToggleBtn" type="button">မြန်မာ</button>
+      <button id="refreshMenuBtn" type="button">Refresh</button>
+      <button id="printBtn" type="button">Print</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="pills" id="categoryPills"></div>
+    <div class="grid" id="menuGrid"></div>
+  </main>
+
+  <footer>
+    <div>
+      <strong id="footerAddress"></strong><br />
+      <span id="footerHours"></span>
+    </div>
+    <div class="row">
+      <a class="btn" id="telLink" href="#">Call</a>
+      <a class="btn" id="viberLink" href="#">Viber</a>
+    </div>
+  </footer>
+
+  <!-- PIN Modal -->
+  <div class="modal-backdrop" id="pinModal">
+    <div class="modal">
+      <h3 style="margin-top:0">Admin Unlock</h3>
+      <form id="pinForm">
+        <label for="pinInput">Enter PIN (default: 1234)</label>
+        <input id="pinInput" type="password" inputmode="numeric" autocomplete="off" required />
+        <div class="row" style="margin-top:12px; justify-content:flex-end;">
+          <button type="button" id="closePinModal">Cancel</button>
+          <button type="submit" class="primary">Unlock</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Drawer -->
+  <aside class="drawer" id="editorDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <strong>Menu Admin Editor (Remote Sync)</strong>
+      <button type="button" id="closeDrawerBtn">Close</button>
+    </div>
+    <div class="drawer-body">
+      <div class="sync-bar">
+        <div><strong>Source:</strong> Direct Remote `assets/data/data.json` (No localStorage)</div>
+        <div><strong>Updated At:</strong> <span id="syncUpdatedAt">—</span></div>
+        <div class="row">
+          <button type="button" id="forceRefreshBtn">Reload from Server</button>
+          <button type="button" id="exportJsonBtn">Export data.json</button>
+        </div>
+      </div>
+
+      <!-- Categories Manager -->
+      <div class="section-box">
+        <h4 style="margin:0 0 8px">Categories (ခလုတ်များ ပြင်/ထည့်/ဖျက်ရန်)</h4>
+        <div id="categoryEditorList" class="cat-list"></div>
+        <form id="addCatForm" style="display:flex; flex-direction:column; gap:6px; margin-top:8px;">
+          <div class="two-col">
+            <input id="newCatEn" placeholder="New Category (EN)" required />
+            <input id="newCatMy" placeholder="အမည်သစ် (မြန်မာ)" required />
+          </div>
+          <button type="submit" class="primary small">+ Add Category</button>
+        </form>
+      </div>
+
+      <!-- Shop Profile Editor -->
+      <div class="section-box">
+        <h4 style="margin:0 0 8px">Shop Profile (ဆိုင်အချက်အလက် ပြင်ဆင်ရန်)</h4>
+        <form id="profileForm" style="display:flex; flex-direction:column; gap:8px;">
+          <div class="two-col">
+            <div>
+              <label for="profNameEn">Shop Name (EN)</label>
+              <input id="profNameEn" required />
+            </div>
+            <div>
+              <label for="profNameMy">ဆိုင်အမည် (မြန်မာ)</label>
+              <input id="profNameMy" required />
+            </div>
+          </div>
+          <div class="two-col">
+            <div>
+              <label for="profTaglineEn">Tagline (EN)</label>
+              <input id="profTaglineEn" />
+            </div>
+            <div>
+              <label for="profTaglineMy">ဆောင်ပုဒ် (မြန်မာ)</label>
+              <input id="profTaglineMy" />
+            </div>
+          </div>
+          <div class="two-col">
+            <div>
+              <label for="profPhone">Phone (tel:)</label>
+              <input id="profPhone" />
+            </div>
+            <div>
+              <label for="profViber">Viber Number</label>
+              <input id="profViber" />
+            </div>
+          </div>
+          <div>
+            <label for="profAddressEn">Address (EN)</label>
+            <input id="profAddressEn" />
+          </div>
+          <div>
+            <label for="profAddressMy">လိပ်စာ (မြန်မာ)</label>
+            <input id="profAddressMy" />
+          </div>
+          <div class="two-col">
+            <div>
+              <label for="profHoursEn">Opening Hours (EN)</label>
+              <input id="profHoursEn" />
+            </div>
+            <div>
+              <label for="profHoursMy">ဖွင့်ချိန် (မြန်မာ)</label>
+              <input id="profHoursMy" />
+            </div>
+          </div>
+          <button type="submit" class="primary">Apply Shop Profile Changes</button>
+        </form>
+      </div>
+
+      <!-- Add Menu Item with Image -->
+      <div class="section-box">
+        <h4 style="margin:0 0 8px">Add Menu Item (ပုံအပါအဝင် ထည့်ရန်)</h4>
+        <form id="addItemForm" style="display:flex; flex-direction:column; gap:8px;">
+          <input id="newNameEn" placeholder="Name (EN)" required />
+          <input id="newNameMy" placeholder="Name (မြန်မာ)" required />
+          <select id="newCat"></select>
+          <input id="newPrice" type="number" placeholder="Price (MMK)" required />
+          <input id="newImageUrl" placeholder="Image URL or assets/images/photo.jpg (optional)" />
+          <div>
+            <label for="newImageFile">Or Upload Image File (auto-embeds / commits with GitHub)</label>
+            <input id="newImageFile" type="file" accept="image/*" />
+          </div>
+          <textarea id="newDescEn" rows="2" placeholder="Description (EN)"></textarea>
+          <textarea id="newDescMy" rows="2" placeholder="အကြောင်းအရာ (မြန်မာ)"></textarea>
+          <button type="submit" class="primary">Add Menu Item</button>
+        </form>
+      </div>
+
+      <!-- Existing Menu Items Image & Delete Manager -->
+      <div class="section-box">
+        <h4 style="margin:0 0 8px">Manage Existing Items (ပုံပြင် / ဖျက်ရန်)</h4>
+        <div id="itemEditorList" class="item-editor-list"></div>
+      </div>
+
+      <!-- Password Change (Remote JSON) -->
+      <div class="section-box">
+        <h4 style="margin:0 0 8px">Change Admin PIN (Commit to Remote)</h4>
+        <div class="row">
+          <input id="newAdminPin" type="password" placeholder="New PIN" style="flex:1;" />
+          <button type="button" id="updatePinBtn" class="small">Set PIN</button>
+        </div>
+      </div>
+
+      <!-- GitHub REST API Sync -->
+      <div id="ghSyncPanel" class="section-box" style="display:none;">
+        <h4 style="margin:0 0 8px">Publish to All Devices (GitHub Commit)</h4>
+        <p style="margin:0 0 8px; font-size:0.78rem; color:var(--muted);">
+          Browser history / localStorage မသုံးထားသဖြင့် ပြင်ဆင်ပြီးတိုင်း ဤနေရာမှ GitHub သို့ Commit လုပ်ပေးမှ အခြား Windows / Phone / Tablet များတွင် တပြေးညီ ပေါ်မည်ဖြစ်သည်။
+        </p>
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <input id="ghOwner" placeholder="GitHub owner (username)" />
+          <input id="ghRepo" placeholder="GitHub repo (e.g. resmenu)" />
+          <input id="ghBranch" placeholder="branch (main)" value="main" />
+          <input id="ghToken" type="password" placeholder="Fine-grained PAT (Contents: R/W)" />
+          <button type="button" id="ghPushBtn" class="primary">Commit data.json to GitHub</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <script src="assets/js/remote-loader.js"></script>
+  <script src="assets/js/github-sync.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      // __BAKED_DATA_START__
+      const defaultData = {
+  "updatedAt": "2026-12-24T13:04:09Z",
+  "adminPin": "1234",
+  "profile": {
+    "nameEn": "Shwe Yoma Kitchen",
+    "nameMy": "ရွှေရိုးမ မီးဖိုချောင်",
+    "taglineEn": "Authentic Burmese & Shan Cuisine",
+    "taglineMy": "စစ်မှန်သော မြန်မာနှင့် ရှမ်းရိုးရာ အစားအစာများ",
+    "phone": "+959790123456",
+    "viber": "+959790123456",
+    "addressEn": "No. 42, Inya Road, Kamayut, Yangon",
+    "addressMy": "အမှတ် ၄၂၊ အင်းလျားလမ်း၊ ကမာရွတ်မြို့နယ်၊ ရန်ကုန်",
+    "hoursEn": "Daily: 10:00 AM – 9:30 PM",
+    "hoursMy": "နေ့စဉ်: မနက် ၁၀:၀၀ – ည ၉:၃၀"
+  },
+  "categories": [
+    {
+      "id": "all",
+      "en": "All",
+      "my": "အားလုံး"
+    },
+    {
+      "id": "signature",
+      "en": "Signature",
+      "my": "အထူးဟင်းလျာ"
+    },
+    {
+      "id": "noodles",
+      "en": "Noodles",
+      "my": "ခေါက်ဆွဲ"
+    },
+    {
+      "id": "salads",
+      "en": "Salads",
+      "my": "အသုပ်များ"
+    },
+    {
+      "id": "drinks",
+      "en": "Drinks",
+      "my": "အအေး/ဖျော်ရည်"
+    }
+  ],
+  "items": [
+    {
+      "id": "m1",
+      "category": "noodles",
+      "nameEn": "Mohinga (Signature)",
+      "nameMy": "မုန့်ဟင်းခါး (အထူး)",
+      "descEn": "Traditional rice noodle fish soup with crispy gourd fritters and boiled egg.",
+      "descMy": "ကြက်ဥပြုတ်၊ ဘူးသီးကြော်နှင့် ငါးဖယ်ပါဝင်သော မြန်မာ့ရိုးရာ မုန့်ဟင်းခါး။",
+      "price": 3500,
+      "badgeEn": "Popular",
+      "badgeMy": "လူကြိုက်များ",
+      "image": ""
+    },
+    {
+      "id": "m2",
+      "category": "signature",
+      "nameEn": "Shan Noodles (Dry/Soup)",
+      "nameMy": "ရှမ်းခေါက်ဆွဲ (သုပ်/အရည်)",
+      "descEn": "Sticky rice noodles topped with tomato chicken sauce and toasted sesame.",
+      "descMy": "ကြက်သားခရမ်းချဉ်သီး အနှစ်နှင့် နှမ်းလှော်မွှေးမွှေး ရှမ်းခေါက်ဆွဲ။",
+      "price": 4500,
+      "badgeEn": "Best Seller",
+      "badgeMy": "အရောင်းရဆုံး",
+      "image": ""
+    },
+    {
+      "id": "m3",
+      "category": "salads",
+      "nameEn": "Tea Leaf Salad (Lahpet Thoke)",
+      "nameMy": "လက်ဖက်သုပ်",
+      "descEn": "Fermented tea leaves tossed with crunchy beans, sesame, garlic chips, and peanuts.",
+      "descMy": "ပဲကြော်စုံ၊ နှမ်းလှော်၊ ကြက်သွန်ဖြူကြော်တို့ဖြင့် စုံလင်စွာသုပ်ထားသော လက်ဖက်သုပ်။",
+      "price": 4000,
+      "badgeEn": "Vegetarian",
+      "badgeMy": "သတ်သတ်လွတ်",
+      "image": ""
+    },
+    {
+      "id": "m4",
+      "category": "signature",
+      "nameEn": "Burmese Chicken Curry",
+      "nameMy": "မြန်မာကြက်သားဟင်း",
+      "descEn": "Slow-cooked aromatic chicken curry served with steamed jasmine rice.",
+      "descMy": "ဆီပြန်အရသာ ကြက်သားဟင်းနှင့် ပေါ်ဆန်းမွှေး ထမင်းပူပူ။",
+      "price": 6500,
+      "badgeEn": "",
+      "badgeMy": "",
+      "image": ""
+    },
+    {
+      "id": "m5",
+      "category": "drinks",
+      "nameEn": "Burmese Milk Tea (Laphet Yay)",
+      "nameMy": "မြန်မာ့လက်ဖက်ရည် (ချိုဆိမ့်)",
+      "descEn": "Rich brewed black tea blended with sweetened condensed and evaporated milk.",
+      "descMy": "နို့စိမ်း၊ နို့ဆီတို့ဖြင့် သေသပ်စွာ ဖျော်စပ်ထားသော ချိုဆိမ့်လက်ဖက်ရည်။",
+      "price": 2000,
+      "badgeEn": "",
+      "badgeMy": "",
+      "image": ""
+    }
+  ]
+};
+      // __BAKED_DATA_END__
+
+      let state = JSON.parse(JSON.stringify(defaultData));
+      let lang = 'en';
+      let activeCat = 'all';
+      let logoClicks = [];
+      let isUnlocked = false;
+      let pendingNewImageDataUrl = '';
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function sanitizeState(raw) {
+        const base = JSON.parse(JSON.stringify(defaultData));
+        if (!raw || typeof raw !== 'object') return base;
+        return {
+          updatedAt: raw.updatedAt || base.updatedAt,
+          adminPin: raw.adminPin || base.adminPin,
+          profile: Object.assign({}, base.profile, raw.profile || {}),
+          categories: Array.isArray(raw.categories) && raw.categories.length ? raw.categories : base.categories,
+          items: Array.isArray(raw.items) ? raw.items : base.items
+        };
+      }
+
+      function pick(en, my) {
+        return lang === 'my' ? (my || en || '') : (en || my || '');
+      }
+
+      function populateProfileForm() {
+        const p = state.profile || {};
+        document.getElementById('profNameEn').value = p.nameEn || '';
+        document.getElementById('profNameMy').value = p.nameMy || '';
+        document.getElementById('profTaglineEn').value = p.taglineEn || '';
+        document.getElementById('profTaglineMy').value = p.taglineMy || '';
+        document.getElementById('profPhone').value = p.phone || '';
+        document.getElementById('profViber').value = p.viber || '';
+        document.getElementById('profAddressEn').value = p.addressEn || '';
+        document.getElementById('profAddressMy').value = p.addressMy || '';
+        document.getElementById('profHoursEn').value = p.hoursEn || '';
+        document.getElementById('profHoursMy').value = p.hoursMy || '';
+      }
+
+      function renderCategoryEditor() {
+        const listEl = document.getElementById('categoryEditorList');
+        const selectEl = document.getElementById('newCat');
+        if (!listEl || !selectEl) return;
+
+        listEl.innerHTML = state.categories.map((c, idx) => `
+          <div class="cat-row" data-idx="${idx}">
+            <input type="text" class="cat-en-input" value="${escapeHtml(c.en)}" placeholder="EN" />
+            <input type="text" class="cat-my-input" value="${escapeHtml(c.my)}" placeholder="မြန်မာ" />
+            ${c.id === 'all'
+              ? '<span style="font-size:0.75rem;color:var(--muted);padding:0 6px;">Fixed</span>'
+              : `<button type="button" class="danger cat-del-btn" data-id="${escapeHtml(c.id)}">Remove</button>`}
+          </div>
+        `).join('');
+
+        const editableCats = state.categories.filter(c => c.id !== 'all');
+        const currentVal = selectEl.value;
+        selectEl.innerHTML = editableCats.map(c =>
+          `<option value="${escapeHtml(c.id)}">${escapeHtml(c.en)} / ${escapeHtml(c.my)}</option>`
+        ).join('');
+        if (editableCats.some(c => c.id === currentVal)) selectEl.value = currentVal;
+      }
+
+      function renderItemEditor() {
+        const container = document.getElementById('itemEditorList');
+        if (!container) return;
+        container.innerHTML = state.items.map((item, idx) => `
+          <div class="item-edit-card" data-idx="${idx}">
+            <div class="row" style="justify-content:space-between;">
+              <strong>${escapeHtml(item.nameEn || item.nameMy)}</strong>
+              <button type="button" class="danger item-del-btn" data-idx="${idx}">Remove</button>
+            </div>
+            <div class="row">
+              ${item.image
+                ? `<img src="${escapeHtml(item.image)}" class="thumb-preview" alt="" />`
+                : `<div class="thumb-preview" style="display:flex;align-items:center;justify-content:center;font-size:0.65rem;color:#888;">No Img</div>`}
+              <input type="text" class="item-img-url" data-idx="${idx}" value="${escapeHtml(item.image || '')}" placeholder="Image URL or assets/images/..." style="flex:1;" />
+            </div>
+            <input type="file" class="item-img-file" data-idx="${idx}" accept="image/*" />
+          </div>
+        `).join('');
+      }
+
+      function render() {
+        const p = state.profile;
+        document.title = pick(p.nameEn, p.nameMy) + ' | ' + (lang === 'my' ? (p.nameEn || '') : (p.nameMy || ''));
+        document.getElementById('restName').textContent = pick(p.nameEn, p.nameMy);
+        document.getElementById('restTagline').textContent = pick(p.taglineEn, p.taglineMy);
+        document.getElementById('footerAddress').textContent = pick(p.addressEn, p.addressMy);
+        document.getElementById('footerHours').textContent = pick(p.hoursEn, p.hoursMy);
+        document.getElementById('telLink').href = 'tel:' + (p.phone || '');
+        document.getElementById('viberLink').href = 'viber://chat?number=' + encodeURIComponent(p.viber || p.phone || '');
+        document.getElementById('langToggleBtn').textContent = lang === 'en' ? 'မြန်မာ' : 'EN';
+
+        if (!state.categories.some(c => c.id === activeCat)) activeCat = 'all';
+
+        document.getElementById('categoryPills').innerHTML = state.categories.map(c =>
+          `<button type="button" class="pill ${c.id === activeCat ? 'active' : ''}" data-cat="${escapeHtml(c.id)}">${escapeHtml(pick(c.en, c.my))}</button>`
+        ).join('');
+
+        const filtered = activeCat === 'all' ? state.items : state.items.filter(i => i.category === activeCat);
+        document.getElementById('menuGrid').innerHTML = filtered.map(item => `
+          <article class="card">
+            <div class="card-img-wrap">
+              ${item.image
+                ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(pick(item.nameEn, item.nameMy))}" loading="lazy" />`
+                : `<span>No photo yet</span>`}
+            </div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3>${escapeHtml(pick(item.nameEn, item.nameMy))}</h3>
+                <span class="price">${Number(item.price || 0).toLocaleString()} MMK</span>
+              </div>
+              ${(item.badgeEn || item.badgeMy) ? `<span class="badge">${escapeHtml(pick(item.badgeEn, item.badgeMy))}</span>` : ''}
+              <p class="desc">${escapeHtml(pick(item.descEn, item.descMy))}</p>
+            </div>
+          </article>
+        `).join('');
+
+        document.getElementById('syncUpdatedAt').textContent = state.updatedAt || '—';
+        renderCategoryEditor();
+        renderItemEditor();
+      }
+
+
+      function renderCategoryDropdownOnly() {
+        const selectEl = document.getElementById('newCat');
+        if (!selectEl) return;
+        const editableCats = state.categories.filter(c => c.id !== 'all');
+        const currentVal = selectEl.value;
+        selectEl.innerHTML = editableCats.map(c =>
+          `<option value="${escapeHtml(c.id)}">${escapeHtml(c.en)} / ${escapeHtml(c.my)}</option>`
+        ).join('');
+        if (editableCats.some(c => c.id === currentVal)) selectEl.value = currentVal;
+      }
+
+      function renderPublicMenuOnly() {
+        if (!state.categories.some(c => c.id === activeCat)) activeCat = 'all';
+
+        document.getElementById('categoryPills').innerHTML = state.categories.map(c =>
+          `<button type="button" class="pill ${c.id === activeCat ? 'active' : ''}" data-cat="${escapeHtml(c.id)}">${escapeHtml(pick(c.en, c.my))}</button>`
+        ).join('');
+
+        const filtered = activeCat === 'all' ? state.items : state.items.filter(i => i.category === activeCat);
+        document.getElementById('menuGrid').innerHTML = filtered.map(item => `
+          <article class="card">
+            <div class="card-img-wrap">
+              ${item.image
+                ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(pick(item.nameEn, item.nameMy))}" loading="lazy" />`
+                : `<span>No photo yet</span>`}
+            </div>
+            <div class="card-body">
+              <div class="card-top">
+                <h3>${escapeHtml(pick(item.nameEn, item.nameMy))}</h3>
+                <span class="price">${Number(item.price || 0).toLocaleString()} MMK</span>
+              </div>
+              ${(item.badgeEn || item.badgeMy) ? `<span class="badge">${escapeHtml(pick(item.badgeEn, item.badgeMy))}</span>` : ''}
+              <p class="desc">${escapeHtml(pick(item.descEn, item.descMy))}</p>
+            </div>
+          </article>
+        `).join('');
+
+        const syncEl = document.getElementById('syncUpdatedAt');
+        if (syncEl) syncEl.textContent = state.updatedAt || '—';
+        renderCategoryDropdownOnly();
+      }
+
+      async function fetchLatestFromServer(showAlert) {
+        if (!window.MenuRemote) return;
+        const label = document.getElementById('lastSyncedLabel');
+        try {
+          if (label) label.textContent = 'Syncing...';
+          const remote = await window.MenuRemote.loadRemoteData();
+          state = sanitizeState(remote);
+          populateProfileForm();
+          render();
+          if (label) label.textContent = 'Synced: ' + (state.updatedAt || new Date().toLocaleTimeString());
+          if (showAlert) alert('Reloaded latest menu from remote data.json');
+        } catch (err) {
+          if (label) label.textContent = 'Using embedded fallback';
+          if (showAlert) alert('Could not fetch remote data.json: ' + err.message);
+        }
+      }
+
+      function openPinModal() {
+        document.getElementById('pinModal').classList.add('open');
+        document.getElementById('pinInput').focus();
+      }
+
+      function openDrawer() {
+        populateProfileForm();
+        renderCategoryEditor();
+        renderItemEditor();
+        document.getElementById('editorDrawer').classList.add('open');
+        document.getElementById('editorDrawer').setAttribute('aria-hidden', 'false');
+        window.dispatchEvent(new CustomEvent('admin:unlocked'));
+      }
+
+      document.getElementById('categoryPills').addEventListener('click', (e) => {
+        const btn = e.target.closest('.pill');
+        if (!btn) return;
+        activeCat = btn.dataset.cat;
+        render();
+      });
+
+      document.getElementById('langToggleBtn').addEventListener('click', () => {
+        lang = lang === 'en' ? 'my' : 'en';
+        render();
+      });
+
+      document.getElementById('refreshMenuBtn').addEventListener('click', () => fetchLatestFromServer(true));
+      document.getElementById('forceRefreshBtn').addEventListener('click', () => fetchLatestFromServer(true));
+      document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+      document.getElementById('brandLogo').addEventListener('click', () => {
+        const now = Date.now();
+        logoClicks = logoClicks.filter(t => now - t <= 700);
+        logoClicks.push(now);
+        if (logoClicks.length >= 3) {
+          logoClicks = [];
+          openPinModal();
+        }
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'e') {
+          e.preventDefault();
+          openPinModal();
+        }
+      });
+
+      document.getElementById('closePinModal').addEventListener('click', () => {
+        document.getElementById('pinModal').classList.remove('open');
+      });
+
+      document.getElementById('pinForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const entered = document.getElementById('pinInput').value.trim();
+        const expected = state.adminPin || '1234';
+        if (entered === expected) {
+          isUnlocked = true;
+          document.getElementById('pinModal').classList.remove('open');
+          document.getElementById('pinInput').value = '';
+          openDrawer();
+        } else {
+          alert('Invalid PIN');
+        }
+      });
+
+      document.getElementById('closeDrawerBtn').addEventListener('click', () => {
+        document.getElementById('editorDrawer').classList.remove('open');
+        document.getElementById('editorDrawer').setAttribute('aria-hidden', 'true');
+      });
+
+      // New item image file -> base64 data URL
+      document.getElementById('newImageFile').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) {
+          pendingNewImageDataUrl = '';
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => { pendingNewImageDataUrl = reader.result || ''; };
+        reader.readAsDataURL(file);
+      });
+
+      // Edit/Delete existing item image (without losing cursor focus)
+      document.getElementById('itemEditorList').addEventListener('input', (e) => {
+        if (!e.target.classList.contains('item-img-url')) return;
+        const idx = Number(e.target.dataset.idx);
+        if (!state.items[idx]) return;
+        const url = e.target.value.trim();
+        state.items[idx].image = url;
+        state.updatedAt = new Date().toISOString();
+        renderPublicMenuOnly();
+      });
+
+      document.getElementById('itemEditorList').addEventListener('change', (e) => {
+        if (!e.target.classList.contains('item-img-file')) return;
+        const idx = Number(e.target.dataset.idx);
+        const file = e.target.files && e.target.files[0];
+        if (!file || !state.items[idx]) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          state.items[idx].image = reader.result || '';
+          state.updatedAt = new Date().toISOString();
+          render();
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('itemEditorList').addEventListener('click', (e) => {
+        const btn = e.target.closest('.item-del-btn');
+        if (!btn) return;
+        const idx = Number(btn.dataset.idx);
+        if (!confirm('Remove this menu item?')) return;
+        state.items.splice(idx, 1);
+        state.updatedAt = new Date().toISOString();
+        render();
+      });
+
+      // Category inline edit & remove & add (without losing cursor focus)
+      document.getElementById('categoryEditorList').addEventListener('input', (e) => {
+        const row = e.target.closest('.cat-row');
+        if (!row) return;
+        const idx = Number(row.dataset.idx);
+        if (!state.categories[idx]) return;
+        if (e.target.classList.contains('cat-en-input')) state.categories[idx].en = e.target.value;
+        if (e.target.classList.contains('cat-my-input')) state.categories[idx].my = e.target.value;
+        state.updatedAt = new Date().toISOString();
+        renderPublicMenuOnly();
+      });
+
+      document.getElementById('categoryEditorList').addEventListener('click', (e) => {
+        const btn = e.target.closest('.cat-del-btn');
+        if (!btn) return;
+        const catId = btn.dataset.id;
+        if (catId === 'all') return;
+        state.categories = state.categories.filter(c => c.id !== catId);
+        if (activeCat === catId) activeCat = 'all';
+        state.updatedAt = new Date().toISOString();
+        render();
+      });
+
+      document.getElementById('addCatForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const en = document.getElementById('newCatEn').value.trim();
+        const my = document.getElementById('newCatMy').value.trim();
+        if (!en && !my) return;
+        const slug = en.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || ('cat-' + Date.now());
+        state.categories.push({ id: slug, en: en || my, my: my || en });
+        state.updatedAt = new Date().toISOString();
+        e.target.reset();
+        render();
+      });
+
+      // Shop Profile save (in-memory, ready to Commit to GitHub)
+      document.getElementById('profileForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.profile = {
+          nameEn: document.getElementById('profNameEn').value.trim(),
+          nameMy: document.getElementById('profNameMy').value.trim(),
+          taglineEn: document.getElementById('profTaglineEn').value.trim(),
+          taglineMy: document.getElementById('profTaglineMy').value.trim(),
+          phone: document.getElementById('profPhone').value.trim(),
+          viber: document.getElementById('profViber').value.trim(),
+          addressEn: document.getElementById('profAddressEn').value.trim(),
+          addressMy: document.getElementById('profAddressMy').value.trim(),
+          hoursEn: document.getElementById('profHoursEn').value.trim(),
+          hoursMy: document.getElementById('profHoursMy').value.trim()
+        };
+        state.updatedAt = new Date().toISOString();
+        render();
+        alert('Profile updated in memory. Click "Commit data.json to GitHub" to publish to all devices!');
+      });
+
+      // Add Menu Item
+      document.getElementById('addItemForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const imgUrl = document.getElementById('newImageUrl').value.trim();
+        state.items.push({
+          id: 'm' + Date.now(),
+          category: document.getElementById('newCat').value,
+          nameEn: document.getElementById('newNameEn').value.trim(),
+          nameMy: document.getElementById('newNameMy').value.trim(),
+          descEn: document.getElementById('newDescEn').value.trim(),
+          descMy: document.getElementById('newDescMy').value.trim(),
+          price: Number(document.getElementById('newPrice').value) || 0,
+          badgeEn: '',
+          badgeMy: '',
+          image: pendingNewImageDataUrl || imgUrl || ''
+        });
+        pendingNewImageDataUrl = '';
+        state.updatedAt = new Date().toISOString();
+        e.target.reset();
+        render();
+      });
+
+      document.getElementById('updatePinBtn').addEventListener('click', () => {
+        const np = document.getElementById('newAdminPin').value.trim();
+        if (!np) return alert('Enter a new PIN');
+        state.adminPin = np;
+        state.updatedAt = new Date().toISOString();
+        document.getElementById('newAdminPin').value = '';
+        alert('PIN updated in memory. Commit data.json to GitHub to save remotely!');
+      });
+
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'data.json';
+        a.click();
+        URL.revokeObjectURL(a.href);
+      });
+
+      document.getElementById('ghPushBtn').addEventListener('click', async () => {
+        const cfg = {
+          owner: document.getElementById('ghOwner').value.trim(),
+          repo: document.getElementById('ghRepo').value.trim(),
+          branch: document.getElementById('ghBranch').value.trim() || 'main',
+          token: document.getElementById('ghToken').value.trim()
+        };
+        try {
+          const res = await window.GitHubMenuSync.commitDataJson(cfg, state, state.adminPin || '1234');
+          state = sanitizeState(res.data);
+          render();
+          alert('Committed! All Windows / Phone / Tablet devices can now see the latest menu.');
+        } catch (err) {
+          alert(err.message);
+        }
+      });
+
+      (async function init() {
+        render();
+        await fetchLatestFromServer(false);
+        if (new URLSearchParams(window.location.search).get('admin') === 'true') {
+          if (isUnlocked) openDrawer();
+          else openPinModal();
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>
