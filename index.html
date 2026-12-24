@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#8B1E1E" />
+  <link rel="manifest" href="manifest.json" />
   <title>Loading Menu...</title>
   <style>
     :root {
@@ -824,7 +826,6 @@
 
       document.getElementById('refreshMenuBtn').addEventListener('click', () => fetchLatestFromServer(true));
       document.getElementById('forceRefreshBtn').addEventListener('click', () => fetchLatestFromServer(true));
-      document.getElementById('printBtn').addEventListener('click', () => window.print());
 
       document.getElementById('brandLogo').addEventListener('click', () => {
         const now = Date.now();

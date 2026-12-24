@@ -1,0 +1,24 @@
+{
+  "name": "YWN Kitchen",
+  "short_name": "YWN Kitchen",
+  "description": "YWN Kitchen Digital Restaurant Menu",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FDF8F2",
+  "theme_color": "#8B1E1E",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
