@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Iconnect  Family Kitchen</title>
+  <title>Shwe Yoma Kitchen | ရွှေရိုးမ မီးဖိုချောင်</title>
   <style>
     :root {
       --bg: #FDF8F2;
@@ -1026,8 +1026,21 @@
         }
       });
 
+      function renderLoadingShell() {
+        document.getElementById('categoryPills').innerHTML = '';
+        document.getElementById('menuGrid').innerHTML = `
+          <article class="card">
+            <div class="card-img-wrap"><span>Loading menu...</span></div>
+            <div class="card-body">
+              <div class="card-top"><h3>Loading...</h3></div>
+              <p class="desc">Fetching latest menu from server...</p>
+            </div>
+          </article>
+        `;
+      }
+
       (async function init() {
-        render();
+        renderLoadingShell();
         await fetchLatestFromServer(false);
         if (new URLSearchParams(window.location.search).get('admin') === 'true') {
           if (isUnlocked) openDrawer();
