@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shwe Yoma Kitchen | ရွှေရိုးမ မီးဖိုချောင်</title>
+  <title>Loading Menu...</title>
   <style>
     :root {
       --bg: #FDF8F2;
@@ -316,8 +316,8 @@
 <body>
   <header>
     <div class="brand" id="brandLogo" title="Click 3 times for Admin">
-      <h1 id="restName">Shwe Yoma Kitchen</h1>
-      <p id="restTagline">Authentic Burmese & Shan Cuisine</p>
+      <h1 id="restName">Loading...</h1>
+      <p id="restTagline"></p>
     </div>
     <div class="header-actions">
       <button id="langToggleBtn" type="button">မြန်မာ</button>
@@ -1027,6 +1027,11 @@
       });
 
       function renderLoadingShell() {
+        document.title = 'Loading Menu...';
+        document.getElementById('restName').textContent = 'Loading...';
+        document.getElementById('restTagline').textContent = '';
+        document.getElementById('footerAddress').textContent = '';
+        document.getElementById('footerHours').textContent = '';
         document.getElementById('categoryPills').innerHTML = '';
         document.getElementById('menuGrid').innerHTML = `
           <article class="card">
