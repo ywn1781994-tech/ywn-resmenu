@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T13:04:09Z",
+  "updatedAt": "2026-12-24T14:10:55.160Z",
   "adminPin": "1234",
   "profile": {
     "nameEn": "Shwe Yoma Kitchen",
@@ -26,8 +26,8 @@
     },
     {
       "id": "noodles",
-      "en": "Noodles",
-      "my": "ခေါက်ဆွဲ"
+      "en": "Food",
+      "my": "အစားအစာ"
     },
     {
       "id": "salads",
@@ -38,6 +38,11 @@
       "id": "drinks",
       "en": "Drinks",
       "my": "အအေး/ဖျော်ရည်"
+    },
+    {
+      "id": "pork",
+      "en": "Pork",
+      "my": "ဝက်သား"
     }
   ],
   "items": [
