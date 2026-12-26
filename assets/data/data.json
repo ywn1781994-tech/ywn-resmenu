@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T14:40:21.457Z",
+  "updatedAt": "2026-12-26T13:28:50.708Z",
   "adminPin": "178199",
   "profile": {
     "nameEn": "YWN Kitchen",
@@ -33,6 +33,11 @@
       "id": "seafood",
       "en": "SeaFood",
       "my": "ပင်လယ်စာ"
+    },
+    {
+      "id": "salad",
+      "en": "Salad",
+      "my": "အသုပ်"
     }
   ],
   "items": [
