@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T13:35:31.599Z",
+  "updatedAt": "2026-12-26T13:42:09.587Z",
   "adminPin": "178199",
   "profile": {
     "nameEn": "YWN Kitchen",
@@ -38,6 +38,11 @@
       "id": "salad",
       "en": "Salad",
       "my": "အသုပ်"
+    },
+    {
+      "id": "drink",
+      "en": "Drink",
+      "my": "အအေး"
     }
   ],
   "items": [
